@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteStep | Premium Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ELITE<span>STEP</span></div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search 500+ styles..." onkeyup="filterShoes()">
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>EliteStep Master Inventory</h1>
+        <p id="count-display">Loading our premium collection...</p>
+    </header>
+
+    <section class="products">
+        <div id="shoe-grid" class="product-grid">
+            </div>
+    </section>
+
+    <a href="https://wa.me/YOURNUMBER" class="whatsapp-btn" target="_blank">
+        <span>Order on WhatsApp</span>
+    </a>
+
+    <script>
+        // MASTER INVENTORY DATA
+        // To add 500 shoes, simply add more rows to this list (array)
+        const inventory = [
+            { id: 1, name: "Air Max 270", brand: "Nike", price: 120, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" },
+            { id: 2, name: "Ultraboost 22", brand: "Adidas", price: 140, img: "https://images.unsplash.com/photo-1551107643-40404764b3da?w=400" },
+            { id: 3, name: "Jordan 1 Retro", brand: "Jordan", price: 190, img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" },
+            { id: 4, name: "Classic 990", brand: "New Balance", price: 175, img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400" },
+            // Add your other 496 shoes here following the same pattern
+        ];
+
+        function displayShoes(data) {
+            const grid = document.getElementById('shoe-grid');
+            grid.innerHTML = data.map(shoe => `
+                <div class="card">
+                    <img src="${shoe.img}" alt="${shoe.name}" loading="lazy">
+                    <h3>${shoe.name}</h3>
+                    <p>${shoe.brand}</p>
+                    <div class="price-box">$${shoe.price}</div>
+                    <a href="https://wa.me/YOURNUMBER?text=Interested in ${shoe.name}" class="buy-link">Chat to Buy</a>
+                </div>
+            `).join('');
+            document.getElementById('count-display').innerText = `Showing ${data.length} Premium Pairs`;
+        }
+
+        function filterShoes() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = inventory.filter(s => 
+                s.name.toLowerCase().includes(term) || 
+                s.brand.toLowerCase().includes(term)
+            );
+            displayShoes(filtered);
+        }
+
+        // Initial Load
+        displayShoes(inventory);
+    </script>
+</body>
+</html>
